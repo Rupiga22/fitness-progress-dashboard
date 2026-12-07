@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+
+    <title>FitTrack | Fitness Progress Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="activity"></i>
+            </div>
+            <span>FitTrack<span class="brand-dot">.</span></span>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">FT</div>
+            <div>
+                <h3>Fitness Member</h3>
+                <p>Personal Dashboard</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-label">MENU</p>
+
+            <a href="#overview" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+            </a>
+
+            <a href="#workouts" class="nav-link">
+                <i data-lucide="dumbbell"></i>
+                Workouts
+            </a>
+
+            <a href="#progress" class="nav-link">
+                <i data-lucide="trending-up"></i>
+                Progress
+            </a>
+
+            <a href="#goals" class="nav-link">
+                <i data-lucide="target"></i>
+                Goals
+            </a>
+
+            <a href="#activity" class="nav-link">
+                <i data-lucide="calendar-days"></i>
+                Activity History
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="themeToggle" class="nav-link">
+                <i data-lucide="moon"></i>
+                Toggle Theme
+            </button>
+
+            <p>FITTRACK © 2026</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+
+            <button id="menuToggle" class="icon-button">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div>
+                <h1>Fitness Dashboard</h1>
+                <p>Track your health. Transform your lifestyle.</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="live-status">
+                    <span></span> Live Dashboard
+                </span>
+
+                <div class="top-avatar">FT</div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-banner">
+
+            <div>
+                <span class="eyebrow">YOUR FITNESS JOURNEY</span>
+
+                <h2>Consistency creates results.</h2>
+
+                <p>
+                    Every workout counts. Every step matters.
+                    Keep moving towards your goals.
+                </p>
+
+                <a href="#workouts" class="primary-button">
+                    Start Tracking
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="welcome-icon">
+                <i data-lucide="heart-pulse"></i>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Today's Overview</h2>
+                    <p>Your daily fitness statistics</p>
+                </div>
+
+                <span id="currentDate"></span>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Calories Burned</span>
+                        <i data-lucide="flame"></i>
+                    </div>
+                    <h2 id="caloriesValue">0</h2>
+                    <p>kcal burned today</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Steps Taken</span>
+                        <i data-lucide="footprints"></i>
+                    </div>
+                    <h2 id="stepsValue">0</h2>
+                    <p>steps completed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Workout Time</span>
+                        <i data-lucide="timer"></i>
+                    </div>
+                    <h2 id="workoutValue">0</h2>
+                    <p>minutes exercised</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Water Intake</span>
+                        <i data-lucide="droplets"></i>
+                    </div>
+                    <h2 id="waterValue">0</h2>
+                    <p>litres consumed</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS -->
+        <section class="section" id="progress">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Performance Analytics</h2>
+                    <p>Understand your fitness progress</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="panel chart-panel">
+                    <h3>Weekly Activity</h3>
+                    <p>Calories burned per day</p>
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel chart-panel">
+                    <h3>Workout Distribution</h3>
+                    <p>Your workout categories</p>
+                    <div class="chart-container">
+                        <canvas id="workoutChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GOALS -->
+        <section class="section" id="goals">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Fitness Goals</h2>
+                    <p>Set targets and monitor your progress</p>
+                </div>
+            </div>
+
+            <div class="goals-grid">
+
+                <div class="panel goal-card">
+                    <div class="goal-heading">
+                        <i data-lucide="footprints"></i>
+                        <span>Daily Steps</span>
+                    </div>
+
+                    <h3 id="stepsProgressText">0 / 10000</h3>
+
+                    <div class="progress-track">
+                        <div id="stepsProgress" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="panel goal-card">
+                    <div class="goal-heading">
+                        <i data-lucide="flame"></i>
+                        <span>Daily Calories</span>
+                    </div>
+
+                    <h3 id="caloriesProgressText">0 / 500</h3>
+
+                    <div class="progress-track">
+                        <div id="caloriesProgress" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="panel goal-card">
+                    <div class="goal-heading">
+                        <i data-lucide="droplets"></i>
+                        <span>Water Goal</span>
+                    </div>
+
+                    <h3 id="waterProgressText">0 / 2.5 L</h3>
+
+                    <div class="progress-track">
+                        <div id="waterProgress" class="progress-fill"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WORKOUT FORM -->
+        <section class="section" id="workouts">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Log Your Activity</h2>
+                    <p>Record your daily fitness activities</p>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+
+                <form id="fitnessForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="activityType">Activity Type</label>
+
+                            <select id="activityType" required>
+                                <option value="">Select Activity</option>
+                                <option value="Running">Running</option>
+                                <option value="Walking">Walking</option>
+                                <option value="Cycling">Cycling</option>
+                                <option value="Strength Training">Strength Training</option>
+                                <option value="Yoga">Yoga</option>
+                                <option value="Swimming">Swimming</option>
+                                <option value="Cardio">Cardio</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration">Duration (Minutes)</label>
+                            <input type="number" id="duration" min="1" max="1440" placeholder="Example: 30" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="calories">Calories Burned</label>
+                            <input type="number" id="calories" min="0" max="10000" placeholder="Example: 250" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="steps">Steps Taken</label>
+                            <input type="number" id="steps" min="0" max="100000" placeholder="Example: 3000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="water">Water Intake (Litres)</label>
+                            <input type="number" id="water" min="0" max="20" step="0.1" placeholder="Example: 0.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weight">Weight (kg) - Optional</label>
+                            <input type="number" id="weight" min="1" max="500" step="0.1" placeholder="Example: 65">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-button submit-button">
+                        <i data-lucide="plus-circle"></i>
+                        Save Activity
+                    </button>
+
+                </form>
+
+                <div id="formMessage" role="status"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITY HISTORY -->
+        <section class="section" id="activity">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Activities</h2>
+                    <p>Your recorded fitness sessions</p>
+                </div>
+
+                <button id="exportBtn" class="secondary-button">
+                    <i data-lucide="download"></i>
+                    Export CSV
+                </button>
+            </div>
+
+            <div class="panel history-panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Duration</th>
+                                <th>Calories</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activityHistory">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No activities recorded yet.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>FitTrack © 2026 | Your Journey. Your Progress.</p>
+            <p>Stay Active. Stay Consistent.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
